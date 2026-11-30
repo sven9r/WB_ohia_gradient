@@ -2,7 +2,9 @@
 
 Analysis code and processed ASV data for the accompanying study: arthropod communities along five Oʻahu ridges, with comparisons among ʻōhiʻa (*Metrosideros polymorpha*), koa (*Acacia koa*) and strawberry guava (*Psidium cattleyanum*) at ʻAiea and Mānana. Native/introduced classifications describe biogeographic origin in the Hawaiian archipelago.
 
-**Raw FASTA sequence data:** download `raw_files.zip` from [Dryad (10.5061/dryad.2z34tmq09)](https://doi.org/10.5061/dryad.2z34tmq09).
+**Article.** Weber, S., et al. (in press). Topographic structuring of arthropod communities revealed by leaf-derived environmental DNA on Oʻahu, Hawaiʻi. *Environmental DNA*. [10.1002/edn3.70407](https://doi.org/10.1002/edn3.70407).
+
+**Sequence archive.** Download `raw_files.zip` from [Dryad (10.5061/dryad.2z34tmq09)](https://doi.org/10.5061/dryad.2z34tmq09) for upstream sequence work.
 
 ## Analysis files
 
@@ -26,11 +28,12 @@ Analysis code and processed ASV data for the accompanying study: arthropod commu
 - [NIClassify predictions](NIClassify/06_NIClassify_predict.csv): saved classifier results and reference-status information.
 - [tax_invasive.xlsx](data/tax_invasive.xlsx): curated reference assignments (`taxonomy` and `taxonomy_bold`).
 - [Elevation raster](data/oahu_elevation_clipped.tif) and [tree illustrations](data/images/): figure backgrounds and icons.
+- [ANML representative sequences](data/raw_data/ANML.fasta): the original 2,604 denoised ANML zOTU sequences. FASTA headers are `Zotu` identifiers that match the corresponding variants in the processed workbook where present.
 - [ANML primer table](scripts/server/primer_database.csv): the paper's primer sequences and expected insert length.
 
 ## Run the R analyses
 
-Use **R 4.5.1**, **Quarto** and Chrome/Chromium for table and Sankey exports. Restore the recorded packages, including **ggplot2 3.5.2**, from the repository root:
+Clone the repository or download and extract its source ZIP. Install **R 4.5.1**, **Quarto**, **Make** and **Chrome or Chromium**. The browser is used for table and Sankey exports. From the repository root, restore the recorded packages, including **ggplot2 3.5.2**, and render the figures.
 
 ```sh
 Rscript -e 'renv::restore()'
@@ -38,6 +41,8 @@ make figures
 ```
 
 Run individual notebooks with `quarto render scripts/03_overlap_invasion.qmd`.
+
+The figure workflow starts from the processed workbook and saved NIClassify results. The representative FASTA is available for sequence reuse and classifier input preparation, which also uses reference inputs.
 
 Main figures and Table 1 go to `figures/main/`; supplementary figures go to `figures/supp/`; temporary Sankey files go to `output/`.
 
