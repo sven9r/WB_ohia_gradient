@@ -448,7 +448,7 @@ save_fig(
 )
 ```
 
-# Figure S5: distance decay within ridges
+# Historical exploratory comparison within ridges
 
 ```{r status_distance_decay}
 # coords from meta (lon = coord_x, lat = coord_y)
@@ -555,7 +555,7 @@ print(summary(mod_E))  # statusnative coefficient: more negative = steeper nativ
 
 # ---- Figures ----
 
-# 1) Slope comparison (publication panel)
+# 1) Exploratory slope comparison
 pE_slopes <- ggplot2::ggplot(slopes, ggplot2::aes(x = status, y = slope, fill = status)) +
   ggplot2::geom_boxplot(width = 0.6, color = "grey30", alpha = 0.85, outlier.shape = NA) +
   ggplot2::geom_jitter(width = 0.08, height = 0, size = 2, alpha = 0.9) +
@@ -583,11 +583,10 @@ pE_panel <- pE_slopes + pE_scatter +
   theme(legend.position = "bottom",
         plot.tag = element_text(size = 16))
 
-# Export Figure S5.
 save_fig(
-  tag    = "S5_distance_decay_invasive_noninvasive",
+  tag    = "E16_distance_decay_invasive_noninvasive",
   plot   = pE_panel,
-  which  = "supp",
+  which  = "exploratory",
   prefix = "none",
   width  = 10,
   height = 5
