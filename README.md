@@ -12,12 +12,12 @@ Analysis code and processed ASV data for the accompanying study: arthropod commu
 | --- | --- |
 | [00_source.R](scripts/00_source.R) | Shared inputs, control adjustment, sample subsets and plotting helpers. |
 | [01_map.qmd](scripts/01_map.qmd) | Sampling map (Figure 1). |
-| [02_initial_analyses.qmd](scripts/02_initial_analyses.qmd) | NMDS, PERMANOVA, dispersion, turnover/nestedness and distance–decay (Figures S3–S4). |
+| [02_initial_analyses.qmd](scripts/02_initial_analyses.qmd) | NMDS, PERMANOVA, dispersion, turnover/nestedness and pooled geographic distance–decay (Figures S3–S5). |
 | [03_overlap_invasion.qmd](scripts/03_overlap_invasion.qmd) | ASV overlap and introduced-ASV proportions (Figures 4–5; S2, S8–S9). |
 | [04_species_richness.qmd](scripts/04_species_richness.qmd) | Richness, elevation and rainfall (Figures S6–S7). |
 | [05_titan_breakpoints.qmd](scripts/05_titan_breakpoints.qmd) | TITAN2 and presence/absence comparison (Figure 6; S10). |
 | [06_molecular_framing.qmd](scripts/06_molecular_framing.qmd) | Reference-based and NIClassify status summaries (Figure 2; Table 1; S1). |
-| [07_status_communities.qmd](scripts/07_status_communities.qmd) | Native/introduced community structure and within-ridge distance–decay (Figure 3; S5). |
+| [07_status_communities.qmd](scripts/07_status_communities.qmd) | Native/introduced community structure (Figure 3) and exploratory within-ridge distance–decay. |
 | [server/ohia_gradient.sh](scripts/server/ohia_gradient.sh) | ANML sequence-processing command record. |
 | [server/trimflow.py](scripts/server/trimflow.py) | Primer/barcode trimming with the bundled Bash engine and configuration. |
 | [server/blast2taxonomy_v1.4.2.py](scripts/server/blast2taxonomy_v1.4.2.py) | Taxonomy annotation by [Yannis Schöneberg](https://github.com/yschoeneberg/blast2taxonomy) (full documentation); [CC0 license](scripts/server/blast2taxonomy_LICENSE). |
@@ -33,7 +33,7 @@ Analysis code and processed ASV data for the accompanying study: arthropod commu
 
 ## Run the R analyses
 
-Clone the repository or download and extract its source ZIP. Install **R 4.5.1**, **Quarto**, **Make** and **Chrome or Chromium**. The browser is used for table and Sankey exports. From the repository root, restore the recorded packages, including **ggplot2 3.5.2**, and render the figures.
+Clone the repository or download and extract its source ZIP. Install **R 4.5.1**, **Quarto**, **Make** and **Chrome or Chromium**. The browser is used for table and Sankey exports. Check that `Rscript --version` reports R 4.5.1. From the repository root, restore the recorded packages, including **ggplot2 3.5.2**, and render the figures.
 
 ```sh
 Rscript -e 'renv::restore()'
