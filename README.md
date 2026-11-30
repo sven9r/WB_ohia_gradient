@@ -33,7 +33,7 @@ Analysis code and processed ASV data for the accompanying study: arthropod commu
 
 ## Run the R analyses
 
-Clone the repository or download and extract its source ZIP. Install **R 4.5.1**, **Quarto**, **Make** and **Chrome or Chromium**. The browser is used for table and Sankey exports. Check that `Rscript --version` reports R 4.5.1. From the repository root, restore the recorded packages, including **ggplot2 3.5.2**, and render the figures.
+Clone the repository or download and extract its source ZIP. Install **R 4.5.1**, **Quarto**, **Make** and **Chrome or Chromium**. The browser is used for table and Sankey exports. Check that `Rscript -e 'print(R.version.string)'` reports R 4.5.1. From the repository root, restore the recorded packages, including **ggplot2 3.5.2**, and render the figures.
 
 ```sh
 Rscript -e 'renv::restore()'
