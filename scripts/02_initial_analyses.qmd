@@ -1025,6 +1025,8 @@ pairwise.wilcox.test(site_turnover$mean_turnover, site_turnover$sample_site, p.a
 
 ```
 
+# Figure S5: geographic distance and community dissimilarity
+
 ```{r geospatial-distance-decay, echo = FALSE, warning = FALSE, message = FALSE}
 # Geospatial Distance Decay and Mantel Test
 # --------------------------------------------
@@ -1094,10 +1096,11 @@ decay_model <- lm(bray ~ geo, data = dist_decay_df)
 lm_r2 <- summary(decay_model)$r.squared
 
 # 7.4 Run Mantel test
+set.seed(1337)
 mantel_result <- vegan::mantel(as.dist(geo_dist), bray_dist, permutations = 9999, method = "pearson")
 
-# 7.5 actual Plot
-ggplot(dist_decay_df, aes(x = geo, y = bray)) +
+# 7.5 Plot the pooled comparisons and the Mantel result
+p_s5 <- ggplot(dist_decay_df, aes(x = geo, y = bray)) +
   geom_point(alpha = 0.5, size = 1.5) +
   geom_smooth(method = "lm", color = "red", se = FALSE) +
   annotate("text", x = max(dist_decay_df$geo) * 0.8, y = .5,
@@ -1112,6 +1115,15 @@ ggplot(dist_decay_df, aes(x = geo, y = bray)) +
   ) +
   theme_minimal()
 
-
-# Save in subfolder "figues"
+p_s5
+save_fig(
+  tag = "S5_geographic_distance_decay_Mantel",
+  plot = p_s5,
+  which = "supp",
+  prefix = "none",
+  width = 7,
+  height = 5,
+  dpi = 600,
+  device = ragg::agg_png
+)
 ```
